@@ -1,4 +1,4 @@
-from dataclasses 
+from dataclasses import dataclass
 import os
 os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -12,9 +12,32 @@ class Cliente:
 
 def salvar_cliente():
     print('\n = Cadastrar cliente =')
+    try:
+        cadastrar = Cliente(
+        nome = input('Digite seu nome: '),
+        email = input('Digite seu e-mail: '),
+        telefone = input('Digite seu telefone: '))
+    except ValueError:
+        print('Algum dado informado não está correto, tente novamente!')
+
+    with open (ARQUIVO, 'a') as arquivo_clientes:
+        arquivo_clientes.write(f'{cadastrar.nome}, {cadastrar.email}, {cadastrar.telefone}')
+    print('Cliente cadastrado com sucesso!')
 
 def mostrar_todos_clientes():
-    print('\n Todos os clientes =')
+    try:
+        print('\n Todos os clientes =')
+        lista_clientes = []
+        with open(ARQUIVO, 'r') as arquivo_clientes:
+            for linha in arquivo_clientes:
+                nome, email, telefone = linha.strip().split(',')
+                lista_clientes.append(Cliente(nome, email, telefone))
+        for cliente in lista_clientes:
+            print(f'Nome: {cliente.nome}')
+            print(f'E-mail: {cliente.email}')
+            print(f'Telefone: {cliente.telefone}')
+    except FileNotFoundError:
+        print('Não foram inseridos dados.')
 
 while True:
     print('''
