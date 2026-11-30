@@ -49,17 +49,22 @@ while True:
 
 ''')
 
-    opcao = int('Digite a opção desejada: ')
-    print()
-    match opcao:
-        case 1:
-            salvar_cliente()
-        case 2:
-            mostrar_todos_clientes()
-        case 3:
-            exit()
-        case _:
-            print('\n Opcção inválida, tente novamente')
+    try:
+        opcao = int(input('Digite a opção desejada: '))
+
+        print()
+        match opcao:
+            case 1:
+                salvar_cliente()
+            case 2:
+                mostrar_todos_clientes()
+            case 3:
+                exit()
+            case _:
+
+                print('\n Opcção inválida, tente novamente')
+    except ValueError:
+        print('Formato errado de  resposta, tente novamente!')
 
     input('Pressione uma tecla para continuar: ')
     os.system('cls' if os.name == 'nt' else 'clear')
