@@ -17,12 +17,12 @@ def salvar_cliente():
         nome = input('Digite seu nome: '),
         email = input('Digite seu e-mail: '),
         telefone = input('Digite seu telefone: '))
+
+        with open (ARQUIVO, 'a') as arquivo_clientes:
+            arquivo_clientes.write(f'{cadastrar.nome}, {cadastrar.email}, {cadastrar.telefone}')
+        print('Cliente cadastrado com sucesso!')
     except ValueError:
         print('Algum dado informado não está correto, tente novamente!')
-
-    with open (ARQUIVO, 'a') as arquivo_clientes:
-        arquivo_clientes.write(f'{cadastrar.nome}, {cadastrar.email}, {cadastrar.telefone}')
-    print('Cliente cadastrado com sucesso!')
 
 def mostrar_todos_clientes():
     try:
