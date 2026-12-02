@@ -1,0 +1,51 @@
+/* Zerar configuração do navegagor */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box
+}
+
+body {
+    font-family: 'Arial';
+    font-size: 15px;
+    color: blue;
+
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh28qVXEbwzcCPQ7XTuCgcjV3I96vbuNdYPQwFjDyPjQ&s);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+h1 {
+    color: rgb(8, 6, 6);
+    font-size: 30px;
+    text-align: center;
+    margin: 50px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin: 20px;
+    color: red;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.paragrafo-1 {
+    color: blue;
+    font-family: Verdana;
+}
+
+a {
+    display: block;
+    color: red;
+    text-decoration: none;
+    margin: 15px;
+    text-align: center;
+    color: blue;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+}
